@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Cami ❤️</title>
+
+    <!-- CSS consolidado (reemplaza css/style.css y css/pag2.css / pag2-capas.css) -->
+    <link rel="stylesheet" href="css/main.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- ======================================
+           P Á G I N A   1
+====================================== -->
+<div id="page1">
+
+    <div id="stage">
+        <canvas id="stars"></canvas>
+
+        <!-- Corazones laterales (decorativos) -->
+        <img src="img/corazon.png" class="heart h1 left" alt="" aria-hidden="true">
+        <img src="img/corazon.png" class="heart h2 left" alt="" aria-hidden="true">
+        <img src="img/corazon.png" class="heart h3 left" alt="" aria-hidden="true">
+
+        <img src="img/corazoncito.png" class="heart h1 right inverted" alt="" aria-hidden="true">
+        <img src="img/corazoncito.png" class="heart h2 right inverted" alt="" aria-hidden="true">
+        <img src="img/corazoncito.png" class="heart h3 right inverted" alt="" aria-hidden="true">
+
+        <div class="container">
+            <h1>HOLIIIII</h1>
+            <h2>Antes de empezar..</h2>
+            <h3>¿Eres Cami?</h3>
+            <h4>(Mi futura esposa :P)</h4>
+
+            <div class="btn-box">
+                <button id="btnCami" class="btn-soft">Sip, soy Cami :3</button>
+
+                <!-- Audios -->
+                <audio id="sndCute" src="audio/boton-cute.mp3" preload="auto"></audio>
+                <audio id="transition1" src="audio/transicion-a-carta.mp3" preload="auto"></audio>
+                <audio id="popcora" src="audio/popcora.mp3" preload="auto"></audio>
+                <audio id="transition2" src="audio/transicion-a-pag2.mp3" preload="auto"></audio>
+                <audio id="sndClick" src="audio/desplegar.mp3" preload="auto"></audio>
+
+
+                <button class="btn-darkcute" id="btnNope">nop, soy otro w</button>
+
+            </div>
+        </div>
+
+        <!-- Flash layers -->
+        <div id="flash"></div>
+        <div id="megaFlash"></div>
+
+        <!-- Sprite carta -->
+        <div id="sprite-container" aria-hidden="true">
+            <div id="popWrapper">
+                <canvas id="spriteCanvas" width="720" height="720"></canvas>
+                <button id="btnHeart" aria-label="Abrir carta"></button>
+            </div>
+        </div>
+    </div>
+
+</div> <!-- FIN PAGE 1 -->
+
+<!-- ======================================
+           P Á G I N A   2
+====================================== -->
+<div id="page2" class="page2" role="dialog" aria-hidden="true">
+
+    <div id="snow-layer"></div>
+
+    <!-- Bienvenida Page 2 -->
+    <div id="page2-welcome">
+        <div id="welcome-text"></div>
+    </div>
+
+    <div class="page2-content">
+
+        <div id="page2-disco" aria-hidden="true"></div>
+
+        <p>Feliz Cumpleaños</p>
+
+        <p>
+            mucho texto mucho texto mucho texto mucho texto mucho texto
+            mucho texto mucho texto mucho texto...
+        </p>
+
+        <img src="img/imagen1.png" class="page2-img" alt="Imagen decorativa">
+
+        <p>
+            mucho texto mucho texto mucho texto mucho texto...
+        </p>
+
+        <div class="page2-click-img">
+            <img src="img/imagen2.png" class="toggle-img" alt="Imagen desplegable">
+            <p>(click en ella para desplegar)</p>
+        </div>
+
+    </div>
+
+    
+
+    <!-- Contenedor donde aparecerán los BLOQUES dinámicos -->
+    <div id="page2-blocks-container"></div>
+
+</div> <!-- FIN PAGE 2 -->
+
+<div id="disco-sprite-container" aria-label="Disco animado" role="button" tabindex="0">
+    <canvas id="disco-sprite-canvas" width="720" height="720"></canvas>
+    <audio id="disco-audio" src="audio/home.mp3" preload="auto"></audio>
+</div>
+
+<!-- =========  SCRIPTS  ========= -->
+<script src="js/main.js"></script>
+
+
+    <div id="dark-transition"></div>
+
+    <div id="dark-text-overlay">Entonces que te incumbe todo esto?</div>
+
+    <div id="darktextoverlay2">Me da una RABIA saber que hay otros presentes..</div>
+
+    <div id="darktextoverlay3">Pues.. ¿qué esperas?, vete.</div>
+
+    <div id="ojo-sprite-container" aria-hidden="true">
+    <canvas id="ojo-sprite-canvas" width="720" height="720"></canvas>
+</div>
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    
+
+
+    </body>
+    </html>

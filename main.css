@@ -1,0 +1,673 @@
+/* ============================================================
+   main.css — Consolidado y ordenado (Página 1 + Página 2)
+   Mantiene apariencia EXACTA. Comentarios para mantenerlo limpio.
+   ============================================================ */
+
+/* Reset mínimo */
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+    margin: 0;
+    overflow: hidden;
+    background: url("../img/fondo.png") center/cover no-repeat;
+    font-family: "Poppins", Arial, sans-serif;
+    color: white;
+}
+
+/* -------------------------
+   Helpers & performance
+   ------------------------- */
+.container,
+.heart,
+h1,h2,h3,h4,
+.btn-box,
+#sprite-container,
+#stage,
+#flash {
+    will-change: transform, opacity, filter;
+}
+
+/* ==========================
+   PAGE 1 — Stage / Layout
+   ========================== */
+#stage {
+    width: 100vw;
+    height: 100vh;
+    transform-origin: center;
+    transition: transform .7s ease-out;
+}
+body.zooming #stage { transform: scale(1.32); }
+
+/* Stars canvas */
+canvas#stars {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: -2;
+    will-change: transform;
+}
+
+/* Container texto central */
+.container {
+    position: relative;
+    top: 18vh;
+    text-align: center;
+}
+
+/* Textos */
+h1,h2,h3,h4 {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-30px);
+    margin: 1.2rem 0;
+    animation: fadeIn 1.8s ease-out forwards, shake 4s infinite ease-in-out;
+}
+h1 { animation-delay: .3s; font-size: 5rem; }
+h2 { animation-delay: 1.5s; font-size: 2rem; }
+h3 { animation-delay: 3s; font-size: 2.8rem; }
+h4 { animation-delay: 5s; font-size: .7rem; }
+
+@keyframes fadeIn {
+    0% { opacity: 0; filter: blur(6px); transform: translateY(-30px); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    50%     { transform: translateX(4px); }
+}
+
+/* Corazones laterales */
+.heart {
+    width: 130px;
+    opacity: 0;
+    position: absolute;
+    animation: appearHeart 3s forwards ease-out, shake 1.5s infinite ease-in-out;
+}
+.inverted { transform: scaleX(-1); }
+.left.h1  { top: 10%; left: 3%;  animation-delay: .3s; }
+.left.h2  { top: 35%; left: 7%;  animation-delay: .5s; }
+.left.h3  { top: 63%; left: 15%; animation-delay: .7s; }
+.right.h1 { top: 10%; right: 3%; animation-delay: .3s; }
+.right.h2 { top: 35%; right: 7%; animation-delay: .5s; }
+.right.h3 { top: 63%; right: 15%; animation-delay: .7s; }
+@keyframes appearHeart {
+    from { opacity: 0; transform: scale(.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Botones */
+.btn-box {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+}
+.btn-soft {
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    color: white;
+    background: linear-gradient(135deg, #ff9dfd, #9bfff8);
+    border: none;
+    border-radius: 20px;
+    cursor: grab;
+    box-shadow: 0 0 20px #ffffffa8, 0 0 40px #ffffff55;
+    opacity: 0;
+    animation: softButtonEntry 1.4s ease-out forwards 3.2s;
+}
+@keyframes softButtonEntry {
+    0%   { opacity: 0; transform: scale(.7); }
+    60%  { transform: scale(1.15); }
+    90%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.04); }
+}
+.btn-darkcute {
+    margin: 18px auto 0;
+    padding: 13px 30px;
+    font-size: 1.15rem;
+    color: #ff9acb;
+    background: #1b001f;
+    border: 2px solid #ff7dc4;
+    border-radius: 15px;
+    cursor: help;
+    opacity: 0;
+    filter: blur(8px);
+    animation: darkAppear 1.5s ease-out forwards 4s;
+}
+@keyframes darkAppear { from { opacity: 0; filter: blur(8px);} to { opacity: 1; filter: blur(0);} }
+
+/* ==========================
+   SPRITE — CARTA (centro) — Página 1
+   ========================== */
+#sprite-container {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(.7);
+    width: 480px; height: 480px;
+    display: none;
+    z-index: 2001;
+    opacity: 0;
+    animation: appearSprite .8s ease-out forwards;
+}
+#spriteCanvas {
+    width: 480px;
+    height: 480px;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+}
+@keyframes appearSprite {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.45) rotate(-6deg);
+        filter: blur(6px);
+    }
+    60% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(.70) rotate(4deg);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(.70) rotate(2deg);
+        filter: blur(0);
+    }
+}
+#popWrapper { width: 100%; height: 100%; position: relative; transform-origin: center; }
+@keyframes cardPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.14); }
+    70%  { transform: scale(.94); }
+    100% { transform: scale(1); }
+}
+.card-pop { animation: cardPop .35s ease-out forwards; }
+
+/* ==========================
+   ZOOM + BLUR
+   ========================== */
+
+body.zooming .container,
+body.zooming .heart,
+body.zooming h1,
+body.zooming h2,
+body.zooming h3,
+body.zooming h4,
+body.zooming .btn-box {
+    animation: zoomInPage .9s ease forwards;
+}
+
+@keyframes zoomInPage {
+    0%   { transform: scale(1); filter: blur(0); opacity: 1; }
+    60%  { transform: scale(2.2); filter: blur(3px); }
+    100% { transform: scale(3.2); filter: blur(6px); opacity: 0; }
+}
+
+
+
+/* Flash layers */
+#flash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle,
+        rgba(120,0,170,.48),
+        rgba(70,0,110,.3) 45%,
+        rgba(30,0,60,.12) 80%,
+        transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2000;
+    backdrop-filter: blur(3px) brightness(1.1);
+    transition: opacity 2s ease;
+}
+#megaFlash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.8s ease-out;
+}
+
+/* Botón invisible del corazón (sitio clicable del sprite) */
+#btnHeart {
+    position: absolute;
+    width: 120px; height: 120px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 3000;
+}
+
+/* ==========================
+   PAGE 2 — layout y welcome
+   ========================== */
+
+/* Basic page2 hidden state */
+#page2 {
+    position: fixed;
+    inset: 0;
+    display: none;
+    background-image: url("/img/fondopag2.png");
+    background-size: cover;      /* llena la pantalla */
+    background-position: center; /* centrado */
+    background-repeat: no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    overflow-y: auto;
+    padding: 40px 0;
+    z-index: 6000;
+    transform: scale(1.08);
+    filter: blur(35px) brightness(1.05);
+    transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease;
+}
+#page2.show {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+}
+
+/* Welcome overlay */
+#page2-welcome {
+    position: fixed;
+    inset: 0;
+    background: rgba(245,235,220,0.45);
+    backdrop-filter: blur(12px) brightness(1.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+}
+#page2-welcome.active { opacity: 1; pointer-events: all; }
+#welcome-text {
+    font-size: 2.3rem;
+    max-width: 700px;
+    text-align: center;
+    color: #3e2f25;
+    animation: welcomeBlur 0.7s ease-out forwards;
+    opacity: 0;
+    filter: blur(6px);
+}
+@keyframes welcomeBlur {
+    from { opacity: 0; filter: blur(12px) brightness(1.3); }
+    to   { opacity: 1; filter: blur(0) brightness(1); }
+}
+
+/* disco girando */
+#page2-disco {
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ffd7a5, #ffb86b, #e39b55);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255, 180, 120, 0.7);
+    animation: girar 4s linear infinite;
+}
+@keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* page2 content card */
+.page2-content {
+    max-width: 1000px;
+    min-height: 95vh; /* o 200vh, lo que necesites */
+    margin: 0 auto;
+    padding: 60px 40px;
+    text-align: left;
+    background: rgba(255,255,255,0.55);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(120, 90, 60, 0.25);
+    backdrop-filter: blur(2px);
+    display: block; /* controlado por JS (display:none inicialmente via script) */
+}
+.page2-content h1 { font-size: 3rem; margin-bottom: 20px; color: #453528; }
+.page2-content p { font-size: 1.4rem; line-height: 1.7; color: #4d3c2f; }
+.page2-img { width: 100%; margin: 25px 0; border-radius: 10px; }
+
+/* clickable image */
+.page2-click-img { text-align: center; margin: 40px 0; }
+.page2-click-img img { width: 70%; cursor: pointer; transition: transform 0.3s; }
+.page2-click-img img:hover { transform: scale(1.03); }
+
+/* blocks container spacing */
+#page2-blocks-container { margin-top: 60px; }
+
+/* ==========================
+   BLOCKS (capas) — estilos
+   ========================== */
+.page2-block {
+    max-width: 1000px;
+    min-height: 100vh; /* o 200vh, lo que necesites */
+    margin: 0 auto;
+    padding: 60px 40px;
+    text-align: left;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(120, 90, 60, 0.25);
+    backdrop-filter: blur(2px);
+    display: block; /* controlado por JS (display:none inicialmente via script) */
+}
+.page2-block.visible { background: rgba(255,255,255,0.55); }
+.page2-block.visible { opacity: 1; transform: translateY(0); }
+
+/* Next button */
+.next-block-btn {
+    margin-top: 35px;
+    padding: 14px 24px;
+    background: #d8c4a4;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 19px;
+    color: #4b3a2a;
+    transition: background 0.3s;    
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+.next-block-btn:hover { background: #c9b29800; }
+
+/* capas específicas */
+.capa1 { background: #F3E9D7 url("/img/fondopag2.png"); background-size: cover; }
+.capa2 { background: #EFE3D0 url("/img/fondopag2.png"); background-size: cover; animation: slight-move 9s ease-in-out infinite; }
+@keyframes slight-move { 0% { background-position: 0 0; } 50% { background-position: 2px 2px; } 100% { background-position: 0 0; } }
+.capa2::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 0 40px rgba(0,0,0,0.05); }
+.capa3 { background: #EFE3D0 url("/img/fondopag2.png"); background-size: cover;}
+
+/* small utility classes */
+.hidden { display: none !important; }
+
+/* Final notes: preserve any custom size/responsive rules you had below */
+
+/* Animación de blur suave */
+.blur-block {
+    filter: blur(6px);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: filter 1s ease, opacity 1s ease, transform 1s ease;
+}
+
+.blur-block.visible {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Spritesheet flotante Página 2 */
+#disco-sprite-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 120px;
+    height: 120px;
+    cursor: pointer;
+    z-index: 7000;
+
+    /* ANIMACIÓN NUEVA */
+    opacity: 0;
+    transform: scale(0.6) rotate(-20deg);
+    transition: opacity .9s ease, transform 1s ease;
+}
+
+#disco-sprite-container.show {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+
+#disco-sprite-canvas {
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* canvas no bloquea clic */
+}
+
+
+/* Hover animación para botón "Desplegar" — corregido para mantener centrado */
+.next-block-btn {
+    position: absolute;     /* ya existía */
+    bottom: 5px;            /* ya existía */
+    left: 50%;              /* ya existía */
+    transform: translateX(-50%) scale(1); /* mantener translate permanente */
+    transform-origin: center center;
+    display: inline-block;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform, box-shadow;
+}
+
+/* Cuando el puntero esté encima, escalamos *manteniendo* el translateX(-50%) */
+.next-block-btn:hover {
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 0 12px rgba(236, 175, 89, 0.8);
+}
+
+
+/* Botón del ojo (reemplazo del botón desplegar en el bloque 12) */
+#ojo-btn {
+    width: 180px;
+    height: 180px;
+    margin: 20px auto 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform .25s ease;
+}
+
+#ojo-btn:hover {
+    transform: scale(1.08);
+}
+
+#ojo-canvas {
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Canvas no bloquea clics */
+}
+/* Canvas del ojo: debe ser invisible hasta que el JS lo pinte */
+#ojo-canvas {
+    display: block;
+    width: 180px;        /* mismo tamaño aproximado del botón desplegar */
+    height: 180px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;        /* elimina el borde negro */
+    padding: 0;
+}
+
+/* Botón invisible encima del sprite */
+#ojo-btn {
+    display: block;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    top: -180px;         /* se coloca encima del canvas */
+    z-index: 5;
+}
+
+/* ---------------------------------------------
+   SNOW LAYER — Copos suaves difuminados (Page 2)
+   --------------------------------------------- */
+#snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6100; /* debajo de los bloques y del disco, encima del fondo */
+    overflow: hidden;
+}
+
+.snowflake {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 100%;
+    filter: blur(10px);
+    opacity: 10;
+    animation: fallSnow linear infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes fallSnow {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(105vh);
+        opacity: 0.2;
+    }
+}
+
+
+
+/* --- TENEBROUS TRANSITION FOR PAGE 1 BUTTON --- */
+
+#dark-transition {
+    position: fixed;
+    inset: 0;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transition: opacity 1.3s ease-out;
+}
+
+/* Texto encima del dark-transition */
+#dark-text-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    font-size: 3rem;
+    color: white;
+
+    opacity: 0;
+    font-family: "Special Elite", system-ui;
+    pointer-events: none;
+    
+
+    z-index: 99999999; /* Más alto que todo */
+    transition: opacity 1.3s ease-out;
+
+}
+
+/* Texto encima del dark-transition */
+#darktextoverlay2 {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    font-size: 3rem;
+    font-family: "Special Elite", system-ui;
+    color: white;
+
+    opacity: 0;
+    pointer-events: none;
+    
+
+    z-index: 9999999999 !important; /* Más alto que todo */
+    animation: none;
+
+}
+
+body.dark-mode *:not(#dark-transition):not(#darktextoverlay2):not(#darktextoverlay3) {
+    filter: blur(12px) brightness(0.4);
+}
+
+
+
+/* ===== Animación que usas desde JS ===== */
+@keyframes darkTextAppear {
+    0%   { opacity: 0; transform: translateY(2px); filter: blur(6px); }
+    60%  { opacity: 1; transform: translateY(0); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+#darktextoverlay3 {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    font-size: 3rem;
+    font-family: "Special Elite", system-ui;
+    color: white;
+
+    opacity: 0;
+    pointer-events: none;
+
+    z-index: 99999999999;
+    animation: none;
+}
+
+#ojo-sprite-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 450px;
+    height: 450px;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999999999999; /* encima de los textos dark */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#ojo-sprite-container.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#ojo-sprite-canvas {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.page2-block p,
+.page2-block h1,
+.page2-block h2,
+.page2-block h3 {
+    color: #4d3c2f !important;     /* mismo color que page2-content */
+    font-size: 1.9rem !important;  /* tamaño agradable */
+    line-height: 1.8 !important;
+        font-family: "Cedarville Cursive", cursive !important;
+
+}
+
+.page2-block h1 {
+    font-size: 3rem !important;
+    margin-bottom: 20px;
+    color: #3e2f25 !important;
+}
+
+.page2-block h2 {
+    font-size: 2.2rem !important;
+    margin-bottom: 15px;
+    color: #3e2f25 !important;
+    
+}
